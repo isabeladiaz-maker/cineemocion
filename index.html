@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineEmoción - Recomendador Inteligente</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>Cine<span class="gradient-text">Emoción</span></h1>
+            <p>Descubre qué ver según tu estado de ánimo</p>
+        </header>
+
+        <!-- Barra de Búsqueda y Filtros -->
+        <section class="filters-section">
+            <input type="text" id="searchInput" placeholder="Buscar película por título..." class="search-bar">
+            
+            <select id="yearFilter" class="year-filter">
+                <option value="all">Todas las décadas</option>
+                <option value="2020">2020s</option>
+                <option value="2010">2010s</option>
+                <option value="2000">2000s</option>
+                <option value="1990">1990s</option>
+                <option value="1980">1980s</option>
+                <option value="1970">1970s</option>
+            </select>
+
+            <button id="favoritesBtn" class="fav-filter-btn">
+                <span class="icon">❤️</span> Mis Favoritos
+            </button>
+        </section>
+
+        <section class="mood-selector">
+            <h2>¿Cómo te sientes hoy?</h2>
+            <div class="mood-buttons" id="moodButtons">
+                <!-- Botones inyectados por JS -->
+            </div>
+            
+            <div class="surprise-me-container">
+                <button id="surpriseBtn" class="surprise-btn">
+                    <span class="icon">✨</span> ¡Sorpréndeme!
+                </button>
+            </div>
+        </section>
+
+        <section class="results-container" id="resultsContainer">
+            <!-- Cargador -->
+            <div id="loader" class="loader hidden">
+                <div class="spinner"></div>
+                <p>Buscando la película perfecta...</p>
+            </div>
+            
+            <h3 id="resultTitle" class="hidden">Recomendaciones:</h3>
+            <div class="movies-grid" id="moviesGrid">
+                <!-- Películas renderizadas aquí -->
+            </div>
+            <div id="noResults" class="hidden no-results">
+                <p>No se encontraron películas con esos filtros 😢</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para el Tráiler -->
+    <div id="trailerModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="iframe-container">
+                <iframe id="trailerIframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
